@@ -1,14 +1,349 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#071426">
-  <meta name="description" content="Vetho Sports - Your sports destination">
-  <title>Vetho Sports</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<title>Vetho Sports</title>
+<style>
+:root{
+ --bg:#f3f6fb;--surface:#fff;--ink:#101d32;--muted:#8793a5;
+ --navy:#071426;--blue:#2868e8;--line:#e7edf5;
+}
+[data-theme="dark"]{
+ --bg:#0b1422;--surface:#142237;--ink:#f1f5fb;
+ --muted:#9aa9bd;--line:#26364c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:Arial,Helvetica,sans-serif;padding-bottom:90px;transition:.2s}
+button,input{font:inherit}
+button{cursor:pointer}
+header{background:var(--navy);color:white;padding:20px 19px 25px;
+ border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:900;font-size:23px;letter-spacing:-.8px}
+.brand span{color:#65a2ff}
+.tagline{font-size:10px;letter-spacing:1.5px;color:#9eafc6;margin-top:5px}
+.icon-btn{border:0;background:#193451;color:white;border-radius:13px;
+ width:43px;height:43px;font-size:19px}
+.welcome{margin-top:26px}
+.welcome h1{font-size:25px;margin:0 0 7px}
+.welcome p{font-size:13px;color:#b9c8dc;margin:0}
+main{max-width:680px;margin:auto;padding:18px 16px}
+.page{display:none}.page.active{display:block}
+.section-head{display:flex;align-items:center;justify-content:space-between;
+ margin:22px 0 13px}
+.section-head h2{font-size:17px;margin:0}
+.small-link{border:0;background:none;color:var(--blue);font-size:12px;font-weight:700}
+.searchbox{display:flex;align-items:center;gap:10px;background:var(--surface);
+ border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-top:18px}
+.searchbox span{font-size:18px;color:var(--muted)}
+.searchbox input{border:0;outline:0;background:transparent;color:var(--ink);
+ width:100%;padding:14px 0;font-size:14px}
+.sports-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.sport{background:var(--surface);border:1px solid var(--line);
+ border-radius:15px;padding:14px 3px;text-align:center;color:var(--ink)}
+.sport:active{transform:scale(.96)}
+.sport .emoji{font-size:25px}
+.sport strong{display:block;font-size:11px;margin-top:8px}
+.card{background:var(--surface);border:1px solid var(--line);
+ border-radius:17px;padding:16px;margin-bottom:12px}
+.empty{text-align:center;padding:25px 14px}
+.empty .symbol{font-size:30px;margin-bottom:10px}
+.empty h3{font-size:14px;margin:0 0 7px}
+.empty p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.hero-card{background:linear-gradient(130deg,#153b69,#071426);
+ border-radius:20px;color:white;padding:20px;position:relative;overflow:hidden}
+.hero-card:after{content:"🏆";position:absolute;right:15px;top:16px;
+ font-size:58px;opacity:.2}
+.hero-card small{font-size:10px;letter-spacing:1.5px;color:#a8c5e9}
+.hero-card h2{font-size:21px;max-width:230px;margin:12px 0 7px}
+.hero-card p{font-size:12px;line-height:1.6;color:#c2d1e5;max-width:245px}
+.primary{background:var(--blue);color:white;border:0;border-radius:11px;
+ padding:11px 15px;font-size:12px;font-weight:700}
+.hero-card button{background:white;color:#102542}
+.notice{background:rgba(40,104,232,.09);color:var(--blue);
+ padding:12px;border-radius:12px;font-size:11px;line-height:1.5;margin-top:13px}
+.sport-banner{background:var(--navy);color:white;border-radius:18px;padding:20px}
+.sport-banner .emoji{font-size:35px}
+.sport-banner h2{margin:10px 0 5px}
+.sport-banner p{color:#b7c5d8;font-size:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.setting{display:flex;justify-content:space-between;align-items:center;
+ padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+.setting:last-child{border:0}
+.toggle{width:46px;height:26px;border:0;border-radius:20px;background:#aab5c5;
+ position:relative}
+.toggle:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;
+ background:white;border-radius:50%;transition:.2s}
+.toggle.on{background:var(--blue)}
+.toggle.on:after{left:23px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);
+ border-top:1px solid var(--line);display:flex;justify-content:space-around;
+ padding:10px 2px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.nav button{border:0;background:none;color:var(--muted);font-size:10px;
+ font-weight:600;display:flex;flex-direction:column;align-items:center;gap:5px}
+.nav button b{font-size:20px;font-weight:400}
+.nav button.active{color:var(--blue)}
+.result{display:flex;align-items:center;gap:12px;padding:12px 0;
+ border-bottom:1px solid var(--line)}
+.result:last-child{border:0}
+.result .emoji{font-size:24px}
+.result strong{font-size:13px}
+.result small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+#toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);
+ background:#142237;color:white;padding:12px 17px;border-radius:12px;
+ font-size:12px;display:none;z-index:10;max-width:90%;text-align:center}
+@media(min-width:600px){main{padding-top:25px}}
+</style>
 </head>
 <body>
-  <h1>Vetho Sports</h1>
-  <p>Project initialized successfully.</p>
+<header>
+ <div class="top">
+  <div>
+   <div class="brand">VETHO <span>SPORTS</span></div>
+   <div class="tagline">YOUR SPORTS DESTINATION</div>
+  </div>
+  <button class="icon-btn" onclick="showPage('profile')" aria-label="Settings">⚙</button>
+ </div>
+ <div class="welcome">
+  <h1 id="welcomeTitle">Sports bring us together.</h1>
+  <p>Discover the action. Follow your passion.</p>
+ </div>
+</header>
+
+<main>
+ <section class="page active" id="home">
+  <div class="searchbox">
+   <span>⌕</span>
+   <input id="homeSearch" placeholder="Search sports, teams and matches..." autocomplete="off">
+  </div>
+  <div id="searchResults" style="display:none" class="card"></div>
+
+  <div class="section-head"><h2>Explore Sports</h2></div>
+  <div class="sports-grid">
+   <button class="sport" onclick="openSport('Cricket')"><div class="emoji">🏏</div><strong>Cricket</strong></button>
+   <button class="sport" onclick="openSport('Football')"><div class="emoji">⚽</div><strong>Football</strong></button>
+   <button class="sport" onclick="openSport('Tennis')"><div class="emoji">🎾</div><strong>Tennis</strong></button>
+   <button class="sport" onclick="openSport('Basketball')"><div class="emoji">🏀</div><strong>Basketball</strong></button>
+  </div>
+
+  <div class="section-head"><h2>Live Centre</h2><button class="small-link" onclick="showPage('scores')">VIEW ALL</button></div>
+  <div class="card empty">
+   <div class="symbol">📡</div>
+   <h3>No live matches available</h3>
+   <p>Live scores will appear here when a verified sports data provider is connected.</p>
+  </div>
+
+  <div class="section-head"><h2>Upcoming Fixtures</h2><button class="small-link" onclick="showPage('scores')">SCHEDULE</button></div>
+  <div class="card empty">
+   <div class="symbol">📅</div>
+   <h3>Your match calendar</h3>
+   <p>Upcoming fixtures will appear here once a sports schedule feed is connected.</p>
+  </div>
+
+  <div class="section-head"><h2>Discover</h2></div>
+  <div class="hero-card">
+   <small>VETHO SPORTS</small>
+   <h2>Every sport. One destination.</h2>
+   <p>Explore sports, follow your favorites and discover official highlights.</p>
+   <button class="primary" onclick="showPage('explore')">Explore Sports</button>
+  </div>
+  <div class="notice">We aim to use official or authorized sources for match data and video content.</div>
+ </section>
+
+ <section class="page" id="scores">
+  <div class="section-head"><h2>Match Centre</h2></div>
+  <div class="sports-grid">
+   <button class="sport" onclick="openSport('Cricket')"><div class="emoji">🏏</div><strong>Cricket</strong></button>
+   <button class="sport" onclick="openSport('Football')"><div class="emoji">⚽</div><strong>Football</strong></button>
+   <button class="sport" onclick="openSport('Tennis')"><div class="emoji">🎾</div><strong>Tennis</strong></button>
+   <button class="sport" onclick="openSport('Basketball')"><div class="emoji">🏀</div><strong>Basketball</strong></button>
+  </div>
+  <div class="section-head"><h2>All matches</h2></div>
+  <div class="card empty"><div class="symbol">🏟️</div>
+   <h3>Waiting for sports data</h3>
+   <p>Scores, results and fixtures will be displayed here after connecting a reliable data source.</p>
+  </div>
+ </section>
+
+ <section class="page" id="explore">
+  <div class="section-head"><h2>Explore Sports</h2></div>
+  <div id="sportList"></div>
+ </section>
+
+ <section class="page" id="sportDetail">
+  <button class="small-link" onclick="showPage('explore')">← ALL SPORTS</button>
+  <div class="sport-banner" style="margin-top:15px">
+   <div class="emoji" id="detailEmoji">🏏</div>
+   <h2 id="detailTitle">Cricket</h2>
+   <p id="detailDescription">Follow your favorite sport.</p>
+  </div>
+  <div class="section-head"><h2>Latest matches</h2></div>
+  <div class="card empty"><div class="symbol">📊</div>
+   <h3>No match data available</h3>
+   <p>Match information will appear here when the data service is connected.</p>
+  </div>
+  <div class="section-head"><h2>Your preferences</h2></div>
+  <div class="card">
+   <div class="row">
+    <div><strong style="font-size:13px">Follow this sport</strong>
+    <div style="font-size:11px;color:var(--muted);margin-top:5px">Save it to your favorites.</div></div>
+    <button class="primary" id="followButton" onclick="toggleSport()">☆ Follow</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="highlights">
+  <div class="section-head"><h2>Highlights</h2></div>
+  <div class="card empty"><div class="symbol">🎬</div>
+   <h3>Highlights are coming</h3>
+   <p>Official match highlights and sports videos will appear here when authorized sources are connected.</p>
+  </div>
+ </section>
+
+ <section class="page" id="saved">
+  <div class="section-head"><h2>Your Favorites</h2></div>
+  <div id="favoritesList"></div>
+ </section>
+
+ <section class="page" id="profile">
+  <div class="section-head"><h2>Settings & Profile</h2></div>
+  <div class="card">
+   <div class="row">
+    <div><strong>Vetho Sports</strong><div style="font-size:11px;color:var(--muted);margin-top:5px">A Vetho Studios project</div></div>
+    <div style="font-size:27px">🏆</div>
+   </div>
+   <div class="notice">Your sports preferences are stored locally on this device.</div>
+  </div>
+  <div class="section-head"><h2>Appearance</h2></div>
+  <div class="card">
+   <div class="setting"><span>Dark appearance</span><button class="toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark appearance"></button></div>
+  </div>
+  <div class="section-head"><h2>About</h2></div>
+  <div class="card">
+   <div class="setting"><span>App name</span><strong>Vetho Sports</strong></div>
+   <div class="setting"><span>Developer</span><strong>Vetho Studios</strong></div>
+   <div class="setting"><span>Version</span><strong>2.0.0</strong></div>
+  </div>
+ </section>
+</main>
+
+<nav class="nav">
+ <button class="active" data-page="home"><b>⌂</b>Home</button>
+ <button data-page="scores"><b>◷</b>Scores</button>
+ <button data-page="explore"><b>◎</b>Explore</button>
+ <button data-page="saved"><b>☆</b>Saved</button>
+ <button data-page="profile"><b>☻</b>Profile</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+const sports=[
+ {name:"Cricket",emoji:"🏏",description:"International cricket, leagues, tournaments and match coverage."},
+ {name:"Football",emoji:"⚽",description:"Football competitions, clubs and international tournaments."},
+ {name:"Tennis",emoji:"🎾",description:"Tennis tournaments, players and match coverage."},
+ {name:"Basketball",emoji:"🏀",description:"Basketball leagues, teams and tournament coverage."}
+];
+let currentSport="Cricket";
+let favorites=JSON.parse(localStorage.getItem("vetho_favorite_sports")||"[]");
+let recent=JSON.parse(localStorage.getItem("vetho_recent_sports")||"[]");
+
+function save(){
+ localStorage.setItem("vetho_favorite_sports",JSON.stringify(favorites));
+ localStorage.setItem("vetho_recent_sports",JSON.stringify(recent));
+}
+function toast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;el.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.display="none",2300);
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(page)page.classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
+ if(id==="saved")renderFavorites();
+ if(id==="explore")renderSports();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav button").forEach(b=>{
+ b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+function renderSports(){
+ document.getElementById("sportList").innerHTML=sports.map(s=>`
+  <div class="card result" onclick="openSport('${s.name}')">
+   <div class="emoji">${s.emoji}</div>
+   <div style="flex:1"><strong>${s.name}</strong><small>${s.description}</small></div>
+   <span style="color:var(--muted)">›</span>
+  </div>`).join("");
+}
+function openSport(name){
+ const s=sports.find(x=>x.name===name);
+ if(!s)return;
+ currentSport=name;
+ document.getElementById("detailEmoji").textContent=s.emoji;
+ document.getElementById("detailTitle").textContent=s.name;
+ document.getElementById("detailDescription").textContent=s.description;
+ document.getElementById("followButton").textContent=favorites.includes(name)?"★ Following":"☆ Follow";
+ recent=[name,...recent.filter(x=>x!==name)].slice(0,5);save();
+ showPage("sportDetail");
+}
+function toggleSport(){
+ if(favorites.includes(currentSport)){
+  favorites=favorites.filter(x=>x!==currentSport);
+  toast(currentSport+" removed from favorites");
+ }else{
+  favorites.push(currentSport);
+  toast(currentSport+" added to favorites");
+ }
+ save();
+ document.getElementById("followButton").textContent=
+  favorites.includes(currentSport)?"★ Following":"☆ Follow";
+}
+function renderFavorites(){
+ const el=document.getElementById("favoritesList");
+ if(!favorites.length){
+  el.innerHTML='<div class="card empty"><div class="symbol">☆</div><h3>No favorites yet</h3><p>Explore sports and follow the ones you enjoy. They will appear here.</p></div>';
+  return;
+ }
+ el.innerHTML=favorites.map(name=>{
+  const s=sports.find(x=>x.name===name);
+  return `<div class="card result" onclick="openSport('${name}')">
+   <div class="emoji">${s.emoji}</div><div style="flex:1"><strong>${name}</strong><small>Followed sport</small></div><span>›</span>
+  </div>`;
+ }).join("");
+}
+function toggleTheme(){
+ const dark=document.documentElement.dataset.theme!=="dark";
+ document.documentElement.dataset.theme=dark?"dark":"light";
+ localStorage.setItem("vetho_theme",dark?"dark":"light");
+ updateThemeButton();
+}
+function updateThemeButton(){
+ const dark=document.documentElement.dataset.theme==="dark";
+ document.getElementById("themeToggle").classList.toggle("on",dark);
+}
+const savedTheme=localStorage.getItem("vetho_theme")||"light";
+document.documentElement.dataset.theme=savedTheme;
+updateThemeButton();
+
+document.getElementById("homeSearch").addEventListener("input",e=>{
+ const q=e.target.value.trim().toLowerCase();
+ const box=document.getElementById("searchResults");
+ if(!q){box.style.display="none";return;}
+ const found=sports.filter(s=>s.name.toLowerCase().includes(q));
+ box.style.display="block";
+ box.innerHTML=found.length?found.map(s=>`
+  <div class="result" onclick="openSport('${s.name}')">
+   <span class="emoji">${s.emoji}</span><strong>${s.name}</strong><span style="margin-left:auto">›</span>
+  </div>`).join(""):'<p style="font-size:12px;color:var(--muted)">No matching sports found.</p>';
+});
+renderSports();
+</script>
 </body>
 </html>
