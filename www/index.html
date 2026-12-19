@@ -42,6 +42,10 @@ main{max-width:680px;margin:auto;padding:18px 16px}
 .searchbox input{border:0;outline:0;background:transparent;color:var(--ink);
  width:100%;padding:14px 0;font-size:14px}
 .sports-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.match-filter{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 7px;scrollbar-width:none}
+.match-filter::-webkit-scrollbar{display:none}
+.filter-chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 13px;font-size:11px;font-weight:700}
+.filter-chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
 .sport{background:var(--surface);border:1px solid var(--line);
  border-radius:15px;padding:14px 3px;text-align:center;color:var(--ink)}
 .sport:active{transform:scale(.96)}
@@ -149,6 +153,8 @@ main{max-width:680px;margin:auto;padding:18px 16px}
    <button class="sport" onclick="openSport('Basketball')"><div class="emoji">🏀</div><strong>Basketball</strong></button>
   </div>
 
+  <div class="section-head"><h2>Choose sports to watch</h2></div>
+  <div class="match-filter" id="homeSportFilter"></div>
   <div class="section-head"><h2>Live Centre</h2><button class="small-link" onclick="showPage('scores')">VIEW ALL</button></div>
   <div id="homeLiveMatches"><div class="card empty"><div class="symbol">📡</div><h3>Loading live matches…</h3><p>Connecting to the sports feed.</p></div></div>
 
@@ -173,7 +179,9 @@ main{max-width:680px;margin:auto;padding:18px 16px}
    <button class="sport" onclick="openSport('Tennis')"><div class="emoji">🎾</div><strong>Tennis</strong></button>
    <button class="sport" onclick="openSport('Basketball')"><div class="emoji">🏀</div><strong>Basketball</strong></button>
   </div>
-  <div class="section-head"><h2>All matches</h2><button class="refresh-btn" onclick="loadMatches(true)">↻ Refresh</button></div>
+  <div class="section-head"><h2>Choose sport</h2></div>
+  <div class="match-filter" id="scoresSportFilter"></div>
+  <div class="section-head"><h2 id="scoresHeading">All matches</h2><button class="refresh-btn" onclick="loadMatches(true)">↻ Refresh</button></div>
   <div id="scoresMatches"><div class="card empty"><div class="symbol">🏟️</div><h3>Loading matches…</h3><p>Fetching scores and fixtures.</p></div></div>
   <div class="feed-note" id="feedUpdated">Match data is loading.</div>
  </section>
@@ -254,6 +262,7 @@ const sports=[
  {name:"Basketball",emoji:"🏀",description:"Basketball leagues, teams and tournament coverage."}
 ];
 let currentSport="Cricket";
+let selectedMatchSport=localStorage.getItem("vetho_match_sport_filter")||"All";
 let favorites=JSON.parse(localStorage.getItem("vetho_favorite_sports")||"[]");
 let recent=JSON.parse(localStorage.getItem("vetho_recent_sports")||"[]");
 
@@ -281,6 +290,34 @@ function showPage(id){
 document.querySelectorAll(".nav button").forEach(b=>{
  b.addEventListener("click",()=>showPage(b.dataset.page));
 });
+function renderMatchFilters(){
+ const options=[{name:"All",emoji:"🌐"},...sports];
+ ["homeSportFilter","scoresSportFilter"].forEach(id=>{
+  const el=document.getElementById(id);if(!el)return;
+  el.innerHTML=options.map(s=>`<button class="filter-chip ${selectedMatchSport===s.name?"active":""}" onclick="setMatchSportFilter('${s.name}')">${s.emoji} ${s.name==="All"?"All Sports":s.name}</button>`).join("");
+ });
+ const heading=document.getElementById("scoresHeading");
+ if(heading)heading.textContent=selectedMatchSport==="All"?"All matches":selectedMatchSport+" matches";
+}
+function setMatchSportFilter(name){
+ selectedMatchSport=name;
+ localStorage.setItem("vetho_match_sport_filter",name);
+ renderMatchFilters();
+ renderFilteredMatches();
+}
+function renderFilteredMatches(){
+ const matches=selectedMatchSport==="All"?allMatches():matchData[selectedMatchSport]||[];
+ const live=matches.filter(m=>statusKind(m)==="live");
+ const upcoming=matches.filter(m=>statusKind(m)==="upcoming");
+ const sorted=[...matches].sort((a,b)=>{
+  const order={live:0,upcoming:1,finished:2};
+  return order[statusKind(a)]-order[statusKind(b)] || new Date(b.time||0)-new Date(a.time||0);
+ });
+ const sportLabel=selectedMatchSport==="All"?"selected sports":"selected sport";
+ renderMatchList("homeLiveMatches",live,"No live matches right now","No live matches are currently available for your "+sportLabel+".");
+ renderMatchList("homeUpcomingMatches",upcoming.slice(0,6),"No upcoming fixtures found","No upcoming fixtures are currently available for your "+sportLabel+".");
+ renderMatchList("scoresMatches",sorted,"No matches returned","No matches are currently available for your "+sportLabel+".");
+}
 function renderSports(){
  document.getElementById("sportList").innerHTML=sports.map(s=>`
   <div class="card result" onclick="openSport('${s.name}')">
@@ -406,16 +443,7 @@ async function loadMatches(showMessage=false){
  });
  await Promise.all(jobs);
  feedLastUpdated=new Date();
- const all=allMatches();
- const live=all.filter(m=>statusKind(m)==="live");
- const upcoming=all.filter(m=>statusKind(m)==="upcoming");
- const sorted=[...all].sort((a,b)=>{
-  const order={live:0,upcoming:1,finished:2};
-  return order[statusKind(a)]-order[statusKind(b)] || new Date(b.time||0)-new Date(a.time||0);
- });
- renderMatchList("homeLiveMatches",live,"No live matches right now","No matches are currently marked live by the data feed.");
- renderMatchList("homeUpcomingMatches",upcoming.slice(0,6),"No upcoming fixtures found","The feed has not returned upcoming fixtures.");
- renderMatchList("scoresMatches",sorted,"No matches returned","The sports feed did not return any matches.");
+ renderFilteredMatches();
  renderMatchList("sportMatches",matchData[currentSport]||[],"No matches found","No matches were returned for this sport.");
  const updated=document.getElementById("feedUpdated");
  if(updated)updated.textContent="Feed checked: "+feedLastUpdated.toLocaleTimeString()+" · Data supplied by SportScore.";
@@ -423,6 +451,7 @@ async function loadMatches(showMessage=false){
 }
 
 renderSports();
+renderMatchFilters();
 loadMatches();
 setInterval(()=>loadMatches(false),60000);
 </script>
