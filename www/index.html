@@ -121,267 +121,107 @@ main{max-width:680px;margin:auto;padding:18px 16px}
 
 @media(min-width:600px){main{padding-top:25px}}
 
-/* Vetho Sports streaming-inspired visual refresh */
-:root{
- --bg:#080d17;--surface:#111a2a;--ink:#f4f7fc;--muted:#91a0b6;
- --navy:#071426;--blue:#2e8cff;--line:#202d40;--accent:#55d6c2;
-}
-[data-theme="light"]{
- --bg:#f1f4f9;--surface:#fff;--ink:#101d32;--muted:#718096;
- --navy:#071426;--blue:#176ee8;--line:#e1e8f1;--accent:#078f82;
-}
-body{font-family:Inter,system-ui,-apple-system,Arial,sans-serif;padding-bottom:88px;background:var(--bg)}
-header{background:linear-gradient(145deg,#0c203a 0%,#071426 68%,#101b31 100%);padding:17px 17px 18px;border-radius:0 0 22px 22px;border-bottom:1px solid #1c3553}
-.brand{font-size:21px;letter-spacing:-.7px}.brand span{color:#53b5ff}
-.tagline{font-size:9px;letter-spacing:1.7px;color:#8298b5}
-.icon-btn{width:39px;height:39px;background:#172b45;border:1px solid #29415f;border-radius:50%}
-.welcome{margin-top:17px}.welcome h1{font-size:21px;letter-spacing:-.5px}.welcome p{font-size:12px;color:#a9bad0}
-main{max-width:720px;padding:14px 14px 22px}
-.section-head{margin:21px 1px 11px}.section-head h2{font-size:15px;letter-spacing:-.2px}
-.small-link{color:var(--accent);font-size:10px;letter-spacing:.5px}
-.searchbox{margin-top:3px;background:var(--surface);border-color:var(--line);border-radius:12px;padding:0 12px}
-.searchbox input{font-size:13px;padding:13px 0}
-.sports-grid{gap:8px}.sport{background:linear-gradient(155deg,var(--surface),rgba(31,48,72,.45));border-color:var(--line);border-radius:13px;padding:12px 2px}
-.sport .emoji{font-size:23px}.sport strong{font-size:10px}
-.card,.match-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px rgba(0,0,0,.08)}
-.match-card{padding:13px;margin-bottom:9px}.match-top{font-size:9px}.match-status{color:var(--accent)}.match-status.live{color:#ff596c}
-.match-team{font-size:11px}.match-team img{width:27px;height:27px}.match-score{font-size:14px}.match-bottom{font-size:9px}
-.match-filter{gap:7px;padding:2px 0 6px}.filter-chip{background:#111a2a;border-color:#26364d;color:#aab8ca;padding:8px 12px;font-size:10px}.filter-chip.active{background:#247fe8;border-color:#247fe8;color:#fff}
-[data-theme="light"] .filter-chip{background:#fff;color:#65748a;border-color:#dce4ef}[data-theme="light"] .filter-chip.active{background:#176ee8;color:#fff}
-.hero-card{background:radial-gradient(circle at 88% 12%,rgba(64,158,255,.35),transparent 34%),linear-gradient(120deg,#153b69,#071426 76%);border:1px solid #244b76;border-radius:17px;padding:19px;min-height:160px}
-.hero-card:after{content:"🏟️";right:17px;top:35px;font-size:52px;opacity:.22}.hero-card small{color:#7ed7f2}.hero-card h2{font-size:19px;max-width:220px}.hero-card p{font-size:11px;max-width:235px}.hero-card button{background:#fff;color:#09213e;border-radius:9px;padding:10px 14px}
-.notice{background:rgba(46,140,255,.1);color:#8fc5ff;border:1px solid rgba(46,140,255,.18)}
-.sport-banner{background:linear-gradient(135deg,#123a67,#071426);border:1px solid #244b76;border-radius:16px}
-.nav{background:rgba(12,20,33,.97);border-top:1px solid #23334a;backdrop-filter:blur(14px);padding-top:9px}
-.nav button{color:#8190a5;font-size:9px}.nav button b{font-size:19px}.nav button.active{color:#62b5ff}
-.result{border-color:var(--line)}#toast{background:#18283e;border:1px solid #30445f}
-.refresh-btn{background:var(--surface);border-color:var(--line);color:var(--accent)}
-.feed-note{color:var(--muted)}
-.stream-intro{position:relative;overflow:hidden;border-radius:17px;padding:18px 17px;margin:0 0 18px;min-height:156px;color:#fff;background:radial-gradient(ellipse at 85% 18%,rgba(57,158,255,.5),transparent 35%),linear-gradient(120deg,#173e6e,#0a172a 72%);border:1px solid #24466d}
-.stream-intro:after{content:'LIVE';position:absolute;right:15px;bottom:15px;font-size:38px;font-weight:950;letter-spacing:-2px;color:rgba(255,255,255,.08)}
-.stream-kicker{display:inline-flex;align-items:center;gap:6px;color:#91d9ff;font-size:9px;font-weight:800;letter-spacing:1.5px}
-.stream-dot{width:7px;height:7px;border-radius:50%;background:#ff5369;box-shadow:0 0 0 4px rgba(255,83,105,.15)}
-.stream-intro h2{font-size:21px;letter-spacing:-.6px;margin:12px 0 6px;max-width:250px}
-.stream-intro p{font-size:11px;line-height:1.5;color:#b9cce2;max-width:250px;margin:0 0 13px}
-.stream-cta{border:0;border-radius:9px;background:#fff;color:#0b2340;padding:9px 13px;font-size:10px;font-weight:800}
-.stream-label{font-size:9px;color:var(--muted);font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin:0 1px 8px}
-@media(min-width:600px){main{padding-top:18px}.stream-intro{min-height:175px;padding:23px}}
+
+/* Tapmad-inspired Vetho Sports layout; original Arial font and existing image URLs retained. */
+:root{--bg:#080909;--surface:#17191b;--ink:#f4f5f4;--muted:#a5aaa7;--navy:#111314;--blue:#25c77b;--line:#292d2b;--accent:#25c77b}
+body{font-family:Arial,Helvetica,sans-serif!important;background:#080909;color:#f4f5f4;padding-bottom:82px}
+header.tapmad-header{background:#17191b!important;color:#fff;border-radius:0;padding:8px 12px 0;border-bottom:1px solid #252827}
+.tapmad-topbar{height:48px;display:grid;grid-template-columns:42px 1fr 42px;align-items:center}
+.tapmad-topbar .brand{font-family:Arial,Helvetica,sans-serif;font-size:21px;letter-spacing:-.7px;text-align:center;color:#28c77d}
+.tapmad-topbar .brand span{color:#28c77d}
+.tapmad-menu,.tapmad-search{border:0;background:transparent;color:#f3f3f3;font-size:24px;width:40px;height:40px}
+.tapmad-search{font-size:29px}
+.tapmad-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 0 10px}
+.tapmad-tabs::-webkit-scrollbar{display:none}
+.tapmad-tab{flex:0 0 auto;border:0;background:transparent;color:#f1f1f1;border-radius:9px;padding:8px 13px;font-size:12px;font-weight:700}
+.tapmad-tab.active{background:#28c77d;color:#07130c}
+main{max-width:720px;padding:0 0 20px;background:#080909}
+#home{padding-top:0}
+.tapmad-feature{min-height:340px;position:relative;overflow:hidden;display:flex;align-items:flex-end;background:radial-gradient(ellipse at 50% 25%,rgba(35,190,112,.55),transparent 50%),radial-gradient(ellipse at 85% 75%,rgba(10,111,65,.55),transparent 55%),linear-gradient(145deg,#03140d,#073d26 50%,#020805);padding:22px 18px 18px}
+.tapmad-feature:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#8cffc2 1px,transparent 1.5px);background-size:23px 25px;opacity:.13}
+.tapmad-feature-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82),transparent 75%)}
+.tapmad-feature-content{position:relative;z-index:1;width:100%;text-align:center}
+.tapmad-live-label{color:#29d98a;font-size:12px;font-weight:900;letter-spacing:1.6px}
+.tapmad-live-label span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff465b;margin:0 6px 1px 0}
+.tapmad-feature h1{font-size:25px;margin:10px 0 6px;color:#fff}
+.tapmad-feature p{font-size:12px;color:#d5e9dd;margin:0 0 17px}
+.tapmad-watch{background:#29c77b;color:#06130b;border:0;border-radius:22px;padding:11px 27px;font-size:12px;font-weight:900}
+.tapmad-dots{display:flex;justify-content:center;align-items:center;gap:5px;margin-top:12px}
+.tapmad-dots i{width:4px;height:4px;background:#fff;border-radius:50%}
+.tapmad-dots b{width:19px;height:2px;background:#29c77b}
+.tapmad-searchbox{margin:13px 12px 2px;background:#17191b;border-color:#292d2b}
+.section-head.tapmad-section-head{margin:20px 13px 11px}
+.tapmad-section-head h2{font-size:15px;color:#f4f4f4}
+.tapmad-section-head .small-link{color:#29c77b}
+.tapmad-match-rail{display:flex;gap:10px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
+.tapmad-match-rail::-webkit-scrollbar{display:none}
+.tapmad-match-rail .match-card{flex:0 0 245px;background:#17191b;border:1px solid #292d2b;border-radius:10px}
+.tapmad-match-rail .card.empty{min-width:100%;background:#17191b}
+.sports-grid{padding:0 12px}
+.sport{background:#17191b;border:1px solid #292d2b;color:#fff;border-radius:10px}
+.match-filter{padding-left:12px;padding-right:12px}
+.filter-chip{background:#17191b;color:#d6d8d7;border-color:#343a36}
+.filter-chip.active{background:#29c77b;border-color:#29c77b;color:#07130c}
+.card,.match-card{background:#17191b;border-color:#292d2b;color:#fff}
+.notice{margin:14px 12px;background:#10251a;color:#a8e9c6;border:1px solid #1b5034}
+.nav{background:#17191b;border-top:1px solid #292d2b}
+.nav button{color:#a9aeaa}
+.nav button.active{color:#29c77b}
+.primary{background:#29c77b;color:#06130b}
+@media(min-width:600px){.tapmad-feature{min-height:420px;border-radius:0 0 14px 14px}.tapmad-match-rail{padding-left:16px;padding-right:16px}}
 
 </style>
 
-<style id="vetho-tapmad-style">
-/* VETHO TAPMAD STYLE START */
 
-:root {
-  --tapmad-green: #30c77b;
-  --tapmad-black: #080a0f;
-  --tapmad-header: #202126;
-  --tapmad-card: #15171e;
-}
-
-html, body {
-  background: var(--tapmad-black) !important;
-  color: #fff !important;
-}
-
-header {
-  background: var(--tapmad-header) !important;
-  color: #fff !important;
-  border: 0 !important;
-}
-
-.top {
-  min-height: 58px;
-  justify-content: center !important;
-  position: relative;
-}
-
-.top > div {
-  text-align: center;
-}
-
-.brand {
-  color: var(--tapmad-green) !important;
-}
-
-.brand span {
-  color: var(--tapmad-green) !important;
-}
-
-.tagline {
-  display: none !important;
-}
-
-.icon-btn {
-  position: absolute;
-  right: 12px;
-  color: white !important;
-}
-
-.welcome {
-  display: none !important;
-}
-
-main {
-  background: var(--tapmad-black) !important;
-  color: white !important;
-  padding-top: 12px !important;
-  padding-bottom: 100px !important;
-}
-
-.section-head {
-  color: white !important;
-}
-
-.section-head h2 {
-  color: white !important;
-}
-
-.card,
-.sport,
-.hero-card,
-.searchbox {
-  background-color: var(--tapmad-card) !important;
-  color: white !important;
-  border-color: #292c35 !important;
-}
-
-.card p,
-.card small,
-.notice {
-  color: #b7bac4 !important;
-}
-
-.primary,
-button.primary {
-  background: var(--tapmad-green) !important;
-  color: #07140d !important;
-  border: 0 !important;
-  border-radius: 30px !important;
-}
-
-.small-link,
-.nav button.active {
-  color: var(--tapmad-green) !important;
-}
-
-.nav {
-  left: 12px !important;
-  right: 12px !important;
-  bottom: 9px !important;
-  border: 1px solid #34363d !important;
-  border-radius: 28px !important;
-  background: rgba(36, 38, 44, .97) !important;
-  padding: 11px 5px calc(11px + env(safe-area-inset-bottom)) !important;
-  box-shadow: 0 5px 24px rgba(0,0,0,.4) !important;
-}
-
-.nav button {
-  color: #aeb0b8 !important;
-}
-
-.nav button.active {
-  color: var(--tapmad-green) !important;
-}
-
-#toast {
-  background: #24262d !important;
-  color: white !important;
-}
-
-/* Keep the project's existing font declarations and image assets unchanged. */
-
-/* VETHO TAPMAD STYLE END */
-</style>
-
-\n<style id="vetho-tapmad-layout-v2">
-/* Tapmad-style layout pass: original Arial font and all original assets retained. */
-:root{--tapmad-green:#25c879;--tapmad-bg:#08090d;--tapmad-panel:#202126;--tapmad-card:#15171c;--tapmad-muted:#a6a8b0}
-html,body{background:var(--tapmad-bg)!important;color:#fff!important;font-family:Arial,Helvetica,sans-serif!important}
-body{padding-bottom:92px!important}
-header{background:var(--tapmad-panel)!important;border-radius:0!important;border:0!important;padding:10px 16px!important}
-.top{min-height:42px!important;justify-content:center!important;position:relative}
-.brand,.brand span{font-family:Arial,Helvetica,sans-serif!important;color:var(--tapmad-green)!important;font-size:21px!important;letter-spacing:0!important}
-.tagline{display:none!important}.icon-btn{position:absolute;right:0;width:36px;height:36px;border-radius:50%;background:#303239!important;border:0!important}
-.welcome{display:none!important}
-main{max-width:760px!important;padding:12px 12px 26px!important;background:var(--tapmad-bg)!important}
-#home .stream-intro{min-height:205px!important;margin:0 -12px 17px!important;border:0!important;border-radius:0!important;padding:25px 18px 20px!important;background:linear-gradient(110deg,#162f47,#101923 55%,#25272b)!important;display:flex;flex-direction:column;justify-content:center}
-#home .stream-intro:after{content:'🏆'!important;right:22px!important;bottom:34px!important;top:auto!important;font-size:78px!important;opacity:.24!important;color:#fff!important}
-.stream-kicker{color:#b7e9d0!important}.stream-dot{background:#ff4757!important}
-.stream-intro h2{font-size:23px!important;line-height:1.2!important;max-width:245px!important;margin:12px 0 7px!important;font-family:Arial,Helvetica,sans-serif!important}
-.stream-intro p{font-size:12px!important;max-width:245px!important;color:#d0d2d7!important}
-.stream-cta{align-self:flex-start!important;background:var(--tapmad-green)!important;color:#07150d!important;border-radius:5px!important;padding:11px 17px!important;font-family:Arial,Helvetica,sans-serif!important}
-.searchbox{margin:12px 0 18px!important;background:#17191e!important;border:1px solid #30323a!important;border-radius:7px!important}
-.searchbox input{color:#fff!important}
-.section-head{margin:19px 1px 11px!important}.section-head h2{font-size:17px!important;color:#fff!important;letter-spacing:0!important;font-family:Arial,Helvetica,sans-serif!important}
-.small-link{color:var(--tapmad-green)!important}
-.sports-grid{gap:8px!important}.sport{background:var(--tapmad-card)!important;border:1px solid #292b32!important;border-radius:7px!important;color:#fff!important;padding:13px 3px!important}
-.sport .emoji{font-size:25px!important}.sport strong{font-size:11px!important;color:#fff!important}
-.card,.match-card,.hero-card,.sport-banner{background:var(--tapmad-card)!important;border:1px solid #292b32!important;border-radius:8px!important;color:#fff!important;box-shadow:none!important}
-.match-card{padding:13px!important}.match-filter{gap:7px!important}.filter-chip{background:#1a1c22!important;border:1px solid #34363d!important;color:#ddd!important;border-radius:5px!important}.filter-chip.active{background:var(--tapmad-green)!important;border-color:var(--tapmad-green)!important;color:#07150d!important}
-.hero-card{background:#17191e!important}.hero-card:after{opacity:.15!important}.hero-card h2,.hero-card small{color:#fff!important}.hero-card p,.card p,.card small{color:#b8bac1!important}
-.primary{background:var(--tapmad-green)!important;color:#07150d!important;border-radius:5px!important}
-.notice{background:#1b2822!important;border:1px solid #294b39!important;color:#bce8ce!important}
-.nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;border:0!important;border-top:1px solid #303239!important;border-radius:0!important;background:rgba(31,33,38,.98)!important;backdrop-filter:blur(12px)!important;padding:9px 2px calc(9px + env(safe-area-inset-bottom))!important;box-shadow:0 -4px 18px #0006!important}
-.nav button{color:#aeb0b7!important;font-family:Arial,Helvetica,sans-serif!important}.nav button.active{color:var(--tapmad-green)!important}
-#toast{background:#272930!important;border:1px solid #3a3c44!important;color:#fff!important}
-@media(min-width:600px){#home .stream-intro{border-radius:8px!important;margin:0 0 17px!important}.nav{left:50%!important;right:auto!important;width:min(100%,720px)!important;transform:translateX(-50%)!important}}
-</style>
 
 </head>
 <body>
-<header>
- <div class="top">
-  <div>
-   <div class="brand">VETHO <span>SPORTS</span></div>
-   <div class="tagline">YOUR SPORTS DESTINATION</div>
-  </div>
-  <button class="icon-btn" onclick="showPage('profile')" aria-label="Settings">⚙</button>
+<header class="tapmad-header">
+ <div class="tapmad-topbar">
+  <button class="tapmad-menu" onclick="showPage('profile')" aria-label="Menu">☰</button>
+  <div class="brand">VETHO<span>SPORTS</span></div>
+  <button class="tapmad-search" onclick="document.getElementById('homeSearch').focus()" aria-label="Search">⌕</button>
  </div>
- <div class="welcome">
-  <h1 id="welcomeTitle">Sports bring us together.</h1>
-  <p>Discover the action. Follow your passion.</p>
+ <div class="tapmad-tabs" aria-label="Sports">
+  <button class="tapmad-tab active" onclick="setMatchSportFilter('All')">All</button>
+  <button class="tapmad-tab" onclick="setMatchSportFilter('Cricket')">Cricket</button>
+  <button class="tapmad-tab" onclick="setMatchSportFilter('Football')">Football</button>
+  <button class="tapmad-tab" onclick="setMatchSportFilter('Tennis')">Tennis</button>
+  <button class="tapmad-tab" onclick="setMatchSportFilter('Basketball')">Basketball</button>
  </div>
 </header>
 
 <main>
  <section class="page active" id="home">
-  <div class="stream-intro">
-  <div class="stream-kicker"><span class="stream-dot"></span> YOUR SPORTS HUB</div>
-  <h2>Feel every moment of the game.</h2>
-  <p>Follow live scores, fixtures and your favourite sports in one place.</p>
-  <button class="stream-cta" onclick="showPage('scores')">EXPLORE LIVE MATCHES&nbsp; →</button>
- </div>
- <div class="searchbox">
+  <div class="tapmad-feature">
+   <div class="tapmad-feature-shade"></div>
+   <div class="tapmad-feature-content">
+    <div class="tapmad-live-label"><span></span> LIVE SPORTS</div>
+    <h1>Catch Every Match Live</h1>
+    <p>Cricket · Football · Tennis · Basketball</p>
+    <button class="tapmad-watch" onclick="showPage('scores')">WATCH NOW</button>
+   </div>
+   <div class="tapmad-dots"><i></i><i></i><i></i><b></b></div>
+  </div>
+  <div class="searchbox tapmad-searchbox">
    <span>⌕</span>
    <input id="homeSearch" placeholder="Search sports, teams and matches..." autocomplete="off">
   </div>
   <div id="searchResults" style="display:none" class="card"></div>
-
-  <div class="section-head"><h2>Explore Sports</h2></div>
+  <div class="section-head tapmad-section-head"><h2>Live Premium</h2><button class="small-link" onclick="showPage('scores')">SEE ALL</button></div>
+  <div id="homeLiveMatches" class="tapmad-match-rail"><div class="card empty"><div class="symbol">📡</div><h3>Loading live matches…</h3><p>Connecting to the sports feed.</p></div></div>
+  <div class="section-head tapmad-section-head"><h2>Upcoming Fixtures</h2><button class="small-link" onclick="showPage('scores')">SEE ALL</button></div>
+  <div id="homeUpcomingMatches" class="tapmad-match-rail"><div class="card empty"><div class="symbol">📅</div><h3>Loading fixtures…</h3><p>Fetching the latest schedule.</p></div></div>
+  <div class="section-head tapmad-section-head"><h2>Explore Sports</h2><button class="small-link" onclick="showPage('explore')">SEE ALL</button></div>
   <div class="sports-grid">
    <button class="sport" onclick="openSport('Cricket')"><div class="emoji">🏏</div><strong>Cricket</strong></button>
    <button class="sport" onclick="openSport('Football')"><div class="emoji">⚽</div><strong>Football</strong></button>
    <button class="sport" onclick="openSport('Tennis')"><div class="emoji">🎾</div><strong>Tennis</strong></button>
    <button class="sport" onclick="openSport('Basketball')"><div class="emoji">🏀</div><strong>Basketball</strong></button>
   </div>
-
-  <div class="section-head"><h2>Choose sports to watch</h2></div>
+  <div class="section-head tapmad-section-head"><h2>Match Centre</h2><button class="small-link" onclick="showPage('scores')">ALL MATCHES</button></div>
   <div class="match-filter" id="homeSportFilter"></div>
-  <div class="section-head"><h2>Live Centre</h2><button class="small-link" onclick="showPage('scores')">VIEW ALL</button></div>
-  <div id="homeLiveMatches"><div class="card empty"><div class="symbol">📡</div><h3>Loading live matches…</h3><p>Connecting to the sports feed.</p></div></div>
-
-  <div class="section-head"><h2>Upcoming Fixtures</h2><button class="small-link" onclick="showPage('scores')">SCHEDULE</button></div>
-  <div id="homeUpcomingMatches"><div class="card empty"><div class="symbol">📅</div><h3>Loading fixtures…</h3><p>Fetching the latest schedule.</p></div></div>
-
-  <div class="section-head"><h2>Discover</h2></div>
-  <div class="hero-card">
-   <small>VETHO SPORTS</small>
-   <h2>Every sport. One destination.</h2>
-   <p>Explore sports, follow your favorites and discover official highlights.</p>
-   <button class="primary" onclick="showPage('explore')">Explore Sports</button>
-  </div>
-  <div class="notice">We aim to use official or authorized sources for match data and video content.</div>
+  <div class="notice">Match information is supplied by the connected sports data feed. Video streams require authorized providers.</div>
  </section>
 
  <section class="page" id="scores">
